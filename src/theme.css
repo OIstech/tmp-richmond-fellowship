@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	html, body { margin: 0; padding: 0; }
+	body { overscroll-behavior: none; }
+	main > :first-child { margin-top: 0 !important; }
+	main > :last-child { margin-bottom: 0 !important; }
+}
+
+/* CJK font follows the page language: lang="ja" uses Noto Sans JP, otherwise Noto Sans TC */
+:root { --font-cjk: "Noto Sans TC"; }
+:root:lang(ja) { --font-cjk: "Noto Sans JP"; }
+
+::-webkit-scrollbar { display: none; }
+
+/* Decorative background motion: slow, soft drift */
+@keyframes bg-drift {
+	0%   { transform: translate3d(0, 0, 0) scale(1); }
+	50%  { transform: translate3d(24px, -18px, 0) scale(1.04); }
+	100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+@keyframes bg-float {
+	0%   { transform: translateY(0) rotate(0deg); }
+	50%  { transform: translateY(-10px) rotate(6deg); }
+	100% { transform: translateY(0) rotate(0deg); }
+}
+.bg-blob { animation: bg-drift 18s ease-in-out infinite; will-change: transform; }
+.bg-blob--slow { animation-duration: 26s; animation-direction: reverse; }
+.bg-float { animation: bg-float 9s ease-in-out infinite; }
+.bg-float--slow { animation-duration: 14s; animation-delay: -4s; }
+@media (prefers-reduced-motion: reduce) {
+	.bg-blob, .bg-float { animation: none; }
+}
+
+/* Keep the fixed header below the WordPress admin bar when logged in. */
+.admin-bar .site-header { top: 32px; }
+@media (max-width: 782px) { .admin-bar .site-header { top: 46px; } }
+
+/* Post / page body: styles the HTML the WordPress editor produces. */
+@layer components {
+	.rf-content > * { @apply mb-space-lg; }
+	.rf-content h2 { @apply font-headline-md text-headline-md text-on-surface mt-space-xl mb-space-sm; }
+	.rf-content h3 { @apply font-headline-sm text-headline-sm text-on-surface mt-space-lg mb-space-sm; }
+	.rf-content a { @apply text-primary underline underline-offset-4 hover:text-on-surface; }
+	.rf-content ul { @apply list-disc pl-space-lg; }
+	.rf-content ol { @apply list-decimal pl-space-lg; }
+	.rf-content blockquote { @apply my-space-xl border-l-4 border-primary-fixed-dim pl-space-lg font-quote-callout text-quote-callout text-primary; }
+	.rf-content blockquote p { @apply m-0; }
+	.rf-content blockquote cite { @apply block mt-space-sm font-label-md text-label-md text-on-surface-variant not-italic; }
+	.rf-content img { @apply rounded-2xl h-auto max-w-full; }
+	.rf-content figure { @apply my-space-xl; }
+	.rf-content figcaption { @apply mt-space-sm text-center font-body-sm text-body-sm text-on-surface-variant; }
+	.rf-content audio, .rf-content video, .rf-content iframe { @apply w-full max-w-full; }
+	.rf-content hr { @apply my-space-xl border-outline-variant/60; }
+}

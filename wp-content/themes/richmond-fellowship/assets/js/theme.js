@@ -1,0 +1,108 @@
+/* Richmond Fellowship theme: share-a-note dialog and audio story cards. */
+(function () {
+	'use strict';
+
+	/* ---- 分享故事 dialog ---- */
+	var dialog = document.getElementById('story-dialog');
+	var form = document.getElementById('story-form');
+
+	if (dialog && form) {
+		var fields = document.getElementById('story-fields');
+		var thanks = document.getElementById('story-thanks');
+		var count = document.getElementById('story-count');
+		var error = document.getElementById('story-error');
+		var submit = form.querySelector('button[type="submit"]');
+
+		var showError = function (text) {
+			error.textContent = text || '';
+			error.classList.toggle('hidden', !text);
+		};
+
+		document.querySelectorAll('[data-rf-story-open]').forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				fields.classList.remove('hidden');
+				thanks.classList.add('hidden');
+				showError('');
+				dialog.showModal();
+			});
+		});
+		document.querySelectorAll('[data-rf-story-close]').forEach(function (btn) {
+			btn.addEventListener('click', function () { dialog.close(); });
+		});
+		// Close when clicking the backdrop.
+		dialog.addEventListener('click', function (e) {
+			if (e.target === dialog) dialog.close();
+		});
+
+		form.message.addEventListener('input', function () {
+			count.textContent = form.message.value.length + ' / ' + form.message.maxLength;
+		});
+
+		form.addEventListener('submit', function (e) {
+			e.preventDefault();
+			var name = form.name.value.trim();
+			var message = form.message.value.trim();
+			if (!name || !message) return;
+
+			submit.disabled = true;
+			showError('');
+			fetch(window.rfTheme.wishEndpoint, {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ name: name, message: message, website: form.website.value })
+			})
+				.then(function (res) {
+					return res.json().catch(function () { return {}; }).then(function (data) {
+						if (!res.ok) throw new Error(data.message || '');
+					});
+				})
+				.then(function () {
+					form.reset();
+					count.textContent = '0 / ' + form.message.maxLength;
+					fields.classList.add('hidden');
+					thanks.classList.remove('hidden');
+				})
+				.catch(function (err) {
+					showError(err.message || '暫時未能送出，請稍後再試。');
+				})
+				.then(function () { submit.disabled = false; });
+		});
+	}
+
+	/* ---- Audio story cards ---- */
+	var clock = function (seconds) {
+		if (!isFinite(seconds)) return '--:--';
+		var m = Math.floor(seconds / 60);
+		var s = Math.floor(seconds % 60);
+		return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+	};
+
+	document.querySelectorAll('[data-rf-audio]').forEach(function (card) {
+		var audio = card.querySelector('audio');
+		var toggle = card.querySelector('[data-rf-audio-toggle]');
+		var icon = toggle.querySelector('.material-symbols-outlined');
+		var progress = card.querySelector('[data-rf-audio-progress]');
+		var time = card.querySelector('[data-rf-audio-time]');
+		var duration = card.querySelector('[data-rf-audio-duration]');
+
+		toggle.addEventListener('click', function () {
+			if (audio.paused) {
+				// Only one story plays at a time.
+				document.querySelectorAll('[data-rf-audio] audio').forEach(function (other) {
+					if (other !== audio) other.pause();
+				});
+				audio.play().catch(function () { icon.textContent = 'play_arrow'; });
+			} else {
+				audio.pause();
+			}
+		});
+		audio.addEventListener('play', function () { icon.textContent = 'pause'; });
+		audio.addEventListener('pause', function () { icon.textContent = 'play_arrow'; });
+		audio.addEventListener('ended', function () { icon.textContent = 'play_arrow'; });
+		audio.addEventListener('loadedmetadata', function () { duration.textContent = clock(audio.duration); });
+		audio.addEventListener('timeupdate', function () {
+			time.textContent = clock(audio.currentTime);
+			if (audio.duration) progress.style.width = (audio.currentTime / audio.duration) * 100 + '%';
+		});
+	});
+})();

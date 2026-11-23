@@ -1,0 +1,20 @@
+{
+  "name": "tmp-richmond-fellowship",
+  "version": "1.0.0",
+  "description": "利民會故事平台：WordPress 主題及本機開發環境",
+  "scripts": {
+    "dev": "npm run build:css && wp-playground-cli start --path=wp-content/themes/richmond-fellowship --blueprint=blueprint.json --mount=tools:/rf-tools --skip-browser",
+    "dev:reset": "npm run dev -- --reset",
+    "build:css": "tailwindcss -c tailwind.config.js -i src/theme.css -o wp-content/themes/richmond-fellowship/assets/css/theme.css --minify",
+    "watch:css": "tailwindcss -c tailwind.config.js -i src/theme.css -o wp-content/themes/richmond-fellowship/assets/css/theme.css --watch"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git@github-01stech:OIstech/tmp-richmond-fellowship.git"
+  },
+  "devDependencies": {
+    "@wp-playground/cli": "^3.1.65",
+    "tailwindcss": "^3.4.19"
+  },
+  "private": true
+}
