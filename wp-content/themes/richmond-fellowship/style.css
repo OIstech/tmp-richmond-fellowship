@@ -1,0 +1,12 @@
+/*
+Theme Name: Richmond Fellowship
+Theme URI: https://github.com/OIstech/tmp-richmond-fellowship
+Author: 01S TECH
+Description: 利民會故事平台主題：首頁、分類頁及文章頁，按原 HTML 範本製作。
+Version: 0.1.0
+Requires at least: 6.5
+Requires PHP: 7.4
+Text Domain: richmond-fellowship
+*/
+
+/* Styles are compiled by Tailwind into assets/css/theme.css (source: /src/theme.css). */

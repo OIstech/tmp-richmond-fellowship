@@ -1,0 +1,12 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"landingPage": "/",
+	"steps": [
+		{ "step": "setSiteLanguage", "language": "zh_HK" },
+		{ "step": "activateTheme", "themeFolderName": "richmond-fellowship" },
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; require '/rf-tools/seed.php';"
+		}
+	]
+}
