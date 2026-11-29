@@ -49,7 +49,7 @@
 	.rf-content blockquote { @apply my-space-xl border-l-4 border-primary-fixed-dim pl-space-lg font-quote-callout text-quote-callout text-primary; }
 	.rf-content blockquote p { @apply m-0; }
 	.rf-content blockquote cite { @apply block mt-space-sm font-label-md text-label-md text-on-surface-variant not-italic; }
-	.rf-content img { @apply rounded-2xl h-auto max-w-full; }
+	.rf-content img { @apply rounded-2xl h-auto max-w-full max-h-[560px] w-auto mx-auto; }
 	.rf-content figure { @apply my-space-xl; }
 	.rf-content figcaption { @apply mt-space-sm text-center font-body-sm text-body-sm text-on-surface-variant; }
 	.rf-content audio, .rf-content video, .rf-content iframe { @apply w-full max-w-full; }

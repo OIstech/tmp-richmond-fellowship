@@ -277,3 +277,42 @@ function rf_pagination( $query = null ) {
 
 	echo '</nav>';
 }
+
+/**
+ * The site logo (Appearance → Customize → Site Identity) as an <img>, with the site name as alt text.
+ *
+ * @param string $class Classes for the image (size).
+ */
+function rf_logo_image( $class ) {
+	$logo_id = (int) get_theme_mod( 'custom_logo' );
+	if ( ! $logo_id ) {
+		return '';
+	}
+	return wp_get_attachment_image(
+		$logo_id,
+		'full',
+		false,
+		array(
+			'class'   => $class,
+			'alt'     => get_bloginfo( 'name' ) . ' ' . get_bloginfo( 'description' ),
+			'loading' => 'eager',
+		)
+	);
+}
+
+/**
+ * Whether a story contains a video (shows a play badge on its card).
+ *
+ * @param int|null $post_id Post ID, defaults to the current post.
+ */
+function rf_has_video( $post_id = null ) {
+	$post = get_post( $post_id );
+	return $post && ( has_block( 'core/video', $post ) || has_block( 'core/embed', $post ) );
+}
+
+/**
+ * Round play badge laid over a card image.
+ */
+function rf_play_badge() {
+	return '<span class="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true"><span class="w-14 h-14 rounded-full bg-surface-container-lowest/90 backdrop-blur-md shadow-md flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[32px]" style="font-variation-settings: \'FILL\' 1;">play_arrow</span></span></span>';
+}

@@ -21,10 +21,14 @@
 	<header class="site-header fixed top-0 left-0 right-0 z-50 bg-surface/85 backdrop-blur-xl shadow-[0_4px_24px_rgba(36,33,31,0.04)]">
 		<div class="h-20 max-w-[1240px] mx-auto px-gutter flex items-center justify-between gap-space-md">
 			<a class="flex items-center gap-space-sm group focus:outline-none" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-				<div class="flex flex-col">
-					<span class="font-headline-sm text-headline-sm text-primary tracking-tight font-semibold"><?php bloginfo( 'name' ); ?></span>
-					<span class="font-label-sm text-label-sm text-on-surface-variant font-medium tracking-wide uppercase"><?php bloginfo( 'description' ); ?></span>
-				</div>
+				<?php if ( has_custom_logo() ) : ?>
+					<?php echo rf_logo_image( 'h-14 md:h-16 w-auto' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php else : ?>
+					<div class="flex flex-col">
+						<span class="font-headline-sm text-headline-sm text-primary tracking-tight font-semibold"><?php bloginfo( 'name' ); ?></span>
+						<span class="font-label-sm text-label-sm text-on-surface-variant font-medium tracking-wide uppercase"><?php bloginfo( 'description' ); ?></span>
+					</div>
+				<?php endif; ?>
 			</a>
 			<nav class="hidden lg:flex items-center gap-space-lg" aria-label="主選單">
 				<?php foreach ( rf_primary_nav() as $rf_item ) : ?>

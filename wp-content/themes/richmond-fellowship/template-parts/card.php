@@ -57,6 +57,7 @@ if ( $rf_story['label'] ) {
 		<a class="block relative aspect-[4/3] w-full overflow-hidden bg-surface-container" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
 			<?php the_post_thumbnail( 'rf-card', array( 'class' => 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500' ) ); ?>
 			<div class="absolute top-3 left-3"><?php echo $rf_chip; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
+			<?php echo rf_has_video() ? rf_play_badge() : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		</a>
 	<?php else : ?>
 		<!-- No picture: soft illustration built from icons -->

@@ -40,7 +40,7 @@ while ( have_posts() ) :
 						<?php echo implode( '<span>•</span>', $rf_meta ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					</div>
 				</header>
-				<?php if ( has_post_thumbnail() ) : ?>
+				<?php if ( has_post_thumbnail() && ! rf_has_video() ) : // Video stories: the player shows the picture. ?>
 					<!-- Featured image -->
 					<div class="max-w-[1040px] mx-auto px-gutter">
 						<div class="aspect-[16/9] md:aspect-[21/9] w-full overflow-hidden rounded-2xl bg-surface-container">

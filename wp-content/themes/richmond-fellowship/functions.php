@@ -27,6 +27,15 @@ add_action(
 		add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script' ) );
 		add_theme_support( 'responsive-embeds' );
 		add_theme_support( 'editor-styles' );
+		add_theme_support(
+			'custom-logo',
+			array(
+				'height'      => 270,
+				'width'       => 640,
+				'flex-height' => true,
+				'flex-width'  => true,
+			)
+		);
 
 		// 4:3 card image (home cards and category list) and the wide image on top of a story.
 		add_image_size( 'rf-card', 800, 600, true );

@@ -48,6 +48,9 @@ $rf_legal = rf_menu_items( 'footer_legal' );
 		<div class="max-w-[1240px] mx-auto px-gutter pt-space-2xl pb-space-xl">
 			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-space-xl pb-space-2xl">
 				<div class="lg:col-span-5 flex flex-col gap-space-md">
+					<?php if ( has_custom_logo() ) : ?>
+						<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="self-start"><?php echo rf_logo_image( 'h-20 w-auto' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+					<?php else : ?>
 					<div class="flex items-center gap-space-sm">
 						<div class="w-9 h-9 rounded-full bg-primary-container flex items-center justify-center text-on-primary">
 							<?php echo rf_icon( 'spa', 'text-[20px]' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
@@ -57,6 +60,7 @@ $rf_legal = rf_menu_items( 'footer_legal' );
 							<span class="font-label-sm text-label-sm text-on-surface-variant font-medium"><?php bloginfo( 'description' ); ?></span>
 						</div>
 					</div>
+					<?php endif; ?>
 					<p class="font-body-md text-body-md text-on-surface-variant max-w-md">自 1984 年起推動香港社區精神健康發展，相信每個人都擁有復元能力與尊嚴。以「同行、希望、接納」為本，傾聽每一位復元人士與照顧者的生命故事。</p>
 					<div class="flex items-center gap-space-sm pt-space-xs text-on-surface-variant">
 						<?php echo rf_icon( 'favorite', 'text-[20px] text-primary' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>

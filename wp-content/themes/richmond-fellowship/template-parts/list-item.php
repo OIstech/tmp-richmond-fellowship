@@ -13,7 +13,8 @@ $rf_icon   = $rf_story['icon'] ? $rf_story['icon'] : ( $rf_story['audio'] ? 'hea
 ?>
 <article class="group py-space-lg first:pt-0 border-b border-outline-variant/60 last:border-b-0">
 	<a href="<?php the_permalink(); ?>" class="flex flex-col sm:flex-row gap-space-md sm:gap-space-lg">
-		<div class="shrink-0 w-full sm:w-[260px] aspect-[4/3] overflow-hidden rounded-lg bg-surface-container flex items-center justify-center">
+		<div class="relative shrink-0 w-full sm:w-[260px] aspect-[4/3] overflow-hidden rounded-lg bg-surface-container flex items-center justify-center">
+			<?php echo rf_has_video() ? rf_play_badge() : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			<?php if ( has_post_thumbnail() ) : ?>
 				<?php
 				the_post_thumbnail(

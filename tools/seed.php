@@ -24,7 +24,9 @@ update_option( 'blogname', '利民會' );
 update_option( 'blogdescription', 'Richmond Fellowship of Hong Kong' );
 update_option( 'timezone_string', 'Asia/Hong_Kong' );
 update_option( 'date_format', 'Y年n月j日' );
-update_option( 'permalink_structure', '/%postname%/' );
+// Category + post ID: Chinese titles make %-encoded slugs, which Playground's server does not route.
+global $wp_rewrite;
+$wp_rewrite->set_permalink_structure( '/%category%/%post_id%/' );
 update_option( 'default_comment_status', 'closed' );
 update_option( 'default_ping_status', 'closed' );
 
