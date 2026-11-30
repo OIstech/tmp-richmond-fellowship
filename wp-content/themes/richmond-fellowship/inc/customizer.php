@@ -38,6 +38,7 @@ add_action(
 			'rf_donate_url' => '捐款連結（頁首「支持復元同行」及首頁「捐款」）',
 			'rf_help_url'   => '求助連結',
 			'rf_learn_url'  => '了解更多連結',
+			'rf_share_url'  => '分享故事連結（例如網上表格）。留空則在網站內彈出表格，寄語會出現在「同路人寄語」待審。',
 		);
 		foreach ( $links as $id => $label ) {
 			$wp_customize->add_setting( $id, array( 'sanitize_callback' => 'esc_url_raw' ) );

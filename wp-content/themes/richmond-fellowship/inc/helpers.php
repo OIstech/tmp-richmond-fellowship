@@ -201,7 +201,7 @@ function rf_category_tagline( $term ) {
 /**
  * Link set in Appearance → Customize → 利民會設定, "#" until one is entered.
  *
- * @param string $key donate | help | learn.
+ * @param string $key donate | help | learn | share.
  */
 function rf_link( $key ) {
 	$url = (string) get_theme_mod( 'rf_' . $key . '_url', '' );
