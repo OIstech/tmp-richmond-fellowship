@@ -13,7 +13,7 @@ $rf_icon   = $rf_story['icon'] ? $rf_story['icon'] : ( $rf_story['audio'] ? 'hea
 ?>
 <article class="group py-space-lg first:pt-0 border-b border-outline-variant/60 last:border-b-0">
 	<a href="<?php the_permalink(); ?>" class="flex flex-col sm:flex-row gap-space-md sm:gap-space-lg">
-		<div class="relative shrink-0 w-full sm:w-[260px] aspect-[4/3] overflow-hidden rounded-lg bg-surface-container flex items-center justify-center">
+		<div class="relative shrink-0 w-full sm:w-[260px] aspect-[4/3] overflow-hidden rounded-lg <?php echo has_post_thumbnail() ? 'bg-surface-container' : 'bg-tertiary-container/10 flex items-center justify-center'; ?>">
 			<?php echo rf_has_video() ? rf_play_badge() : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			<?php if ( has_post_thumbnail() ) : ?>
 				<?php
@@ -26,7 +26,7 @@ $rf_icon   = $rf_story['icon'] ? $rf_story['icon'] : ( $rf_story['audio'] ? 'hea
 				);
 				?>
 			<?php else : ?>
-				<?php echo rf_icon( $rf_icon, 'text-[48px] ' . $rf_accent['text'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php get_template_part( 'template-parts/placeholder', null, array( 'size' => 'sm' ) ); ?>
 			<?php endif; ?>
 		</div>
 		<div class="flex-1 min-w-0 flex flex-col justify-center">

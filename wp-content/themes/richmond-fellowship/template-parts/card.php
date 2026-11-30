@@ -63,17 +63,7 @@ if ( $rf_story['label'] ) {
 		<!-- No picture: soft illustration built from icons -->
 		<a class="relative aspect-[4/3] w-full overflow-hidden bg-tertiary-container/10 flex items-center justify-center" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
 			<div class="absolute top-3 left-3 z-10"><?php echo $rf_chip; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></div>
-			<div class="flex items-center -space-x-4 group-hover:-space-x-2 transition-all duration-500">
-				<div class="w-16 h-16 rounded-full bg-primary-fixed/70 flex items-center justify-center text-primary ring-4 ring-surface-container-lowest">
-					<?php echo rf_icon( 'person', 'text-[28px]' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-				</div>
-				<div class="w-20 h-20 rounded-full bg-secondary-fixed/70 flex items-center justify-center text-secondary ring-4 ring-surface-container-lowest z-10">
-					<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">favorite</span>
-				</div>
-				<div class="w-16 h-16 rounded-full bg-tertiary-fixed/70 flex items-center justify-center text-tertiary ring-4 ring-surface-container-lowest">
-					<?php echo rf_icon( 'person', 'text-[28px]' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-				</div>
-			</div>
+			<?php get_template_part( 'template-parts/placeholder' ); ?>
 		</a>
 	<?php endif; ?>
 	<div class="p-space-lg flex-1 flex flex-col justify-between">
