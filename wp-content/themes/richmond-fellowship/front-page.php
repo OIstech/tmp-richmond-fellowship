@@ -179,7 +179,7 @@ $rf_hero_cls = 'w-full h-full object-cover object-center transform scale-[1.01] 
 							無論你需要支援、想伸出援手，還是想說一聲謝謝，都可以從這裡開始。
 						</p>
 						<div class="grid grid-cols-2 gap-3">
-							<a href="<?php echo esc_url( rf_link( 'help' ) ); ?>"
+							<a href="<?php echo esc_url( rf_link( 'help' ) ); ?>"<?php echo rf_new_tab( rf_link( 'help' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 								class="group col-span-2 flex items-center gap-3 rounded-2xl bg-primary text-on-primary px-4 py-3.5 shadow-[0_4px_16px_rgba(177,79,54,0.22)] hover:bg-primary-container transition-colors">
 								<span class="w-10 h-10 shrink-0 rounded-full bg-white/15 flex items-center justify-center">
 									<span class="material-symbols-outlined text-[22px]">support_agent</span>
@@ -190,20 +190,20 @@ $rf_hero_cls = 'w-full h-full object-cover object-center transform scale-[1.01] 
 								</span>
 								<span class="material-symbols-outlined text-[20px] transition-transform group-hover:translate-x-0.5">arrow_forward</span>
 							</a>
-							<a href="<?php echo esc_url( rf_link( 'donate' ) ); ?>"
+							<a href="<?php echo esc_url( rf_link( 'donate' ) ); ?>"<?php echo rf_new_tab( rf_link( 'donate' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 								class="group flex flex-col gap-2 rounded-2xl bg-secondary-fixed text-on-secondary-fixed-variant p-4 hover:bg-secondary-container transition-colors">
 								<span class="material-symbols-outlined text-[24px]">volunteer_activism</span>
 								<span class="font-label-lg text-label-lg font-semibold">捐款</span>
 								<span class="font-body-sm text-[12px] leading-snug opacity-80">支持復元及照顧者服務</span>
 							</a>
-							<a href="<?php echo esc_url( rf_link( 'learn' ) ); ?>"
+							<a href="<?php echo esc_url( rf_link( 'learn' ) ); ?>"<?php echo rf_new_tab( rf_link( 'learn' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 								class="group flex flex-col gap-2 rounded-2xl bg-tertiary-fixed text-on-tertiary-fixed-variant p-4 hover:bg-tertiary-fixed-dim/60 transition-colors">
 								<span class="material-symbols-outlined text-[24px]">info</span>
 								<span class="font-label-lg text-label-lg font-semibold">了解更多</span>
 								<span class="font-body-sm text-[12px] leading-snug opacity-80">認識利民會的服務</span>
 							</a>
 							<?php if ( '#' !== rf_link( 'share' ) ) : // External form set in the Customizer. ?>
-							<a href="<?php echo esc_url( rf_link( 'share' ) ); ?>" target="_blank" rel="noopener"
+							<a href="<?php echo esc_url( rf_link( 'share' ) ); ?>"<?php echo rf_new_tab( rf_link( 'share' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 								class="group col-span-2 flex items-center gap-3 rounded-2xl border border-dashed border-primary/40 bg-primary-fixed/40 text-on-primary-fixed-variant px-4 py-3 hover:bg-primary-fixed/70 transition-colors text-left">
 								<span class="material-symbols-outlined text-[22px]">edit_note</span>
 								<span class="flex-1 min-w-0">

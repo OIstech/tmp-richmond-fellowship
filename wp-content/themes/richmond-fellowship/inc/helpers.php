@@ -316,3 +316,17 @@ function rf_has_video( $post_id = null ) {
 function rf_play_badge() {
 	return '<span class="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true"><span class="w-14 h-14 rounded-full bg-surface-container-lowest/90 backdrop-blur-md shadow-md flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[32px]" style="font-variation-settings: \'FILL\' 1;">play_arrow</span></span></span>';
 }
+
+/**
+ * target/rel attributes that open a link to another website in a new tab.
+ * Links within this site get nothing (they open in the same tab).
+ *
+ * @param string $url Link address.
+ */
+function rf_new_tab( $url ) {
+	$host = wp_parse_url( $url, PHP_URL_HOST );
+	if ( ! $host || wp_parse_url( home_url(), PHP_URL_HOST ) === $host ) {
+		return '';
+	}
+	return ' target="_blank" rel="noopener"';
+}
