@@ -202,6 +202,17 @@ $rf_hero_cls = 'w-full h-full object-cover object-center transform scale-[1.01] 
 								<span class="font-label-lg text-label-lg font-semibold">了解更多</span>
 								<span class="font-body-sm text-[12px] leading-snug opacity-80">認識利民會的服務</span>
 							</a>
+							<?php if ( '#' !== rf_link( 'share' ) ) : // External form set in the Customizer. ?>
+							<a href="<?php echo esc_url( rf_link( 'share' ) ); ?>" target="_blank" rel="noopener"
+								class="group col-span-2 flex items-center gap-3 rounded-2xl border border-dashed border-primary/40 bg-primary-fixed/40 text-on-primary-fixed-variant px-4 py-3 hover:bg-primary-fixed/70 transition-colors text-left">
+								<span class="material-symbols-outlined text-[22px]">edit_note</span>
+								<span class="flex-1 min-w-0">
+									<span class="block font-label-lg text-label-lg font-semibold">分享故事</span>
+									<span class="block font-body-sm text-[12px] opacity-80">留下一句感謝或鼓勵的說話</span>
+								</span>
+								<span class="material-symbols-outlined text-[20px]">add</span>
+							<span class="sr-only">（在新視窗開啟）</span></a>
+							<?php else : ?>
 							<button type="button" data-rf-story-open
 								class="group col-span-2 flex items-center gap-3 rounded-2xl border border-dashed border-primary/40 bg-primary-fixed/40 text-on-primary-fixed-variant px-4 py-3 hover:bg-primary-fixed/70 transition-colors text-left">
 								<span class="material-symbols-outlined text-[22px]">edit_note</span>
@@ -211,6 +222,7 @@ $rf_hero_cls = 'w-full h-full object-cover object-center transform scale-[1.01] 
 								</span>
 								<span class="material-symbols-outlined text-[20px]">add</span>
 							</button>
+							<?php endif; ?>
 						</div>
 						<div class="mt-space-md pt-space-md border-t border-outline-variant/50 font-label-sm text-label-sm text-on-surface-variant text-center space-y-0.5">
 							<p>港幣 $100 以上捐款憑收據可申請香港稅務寬免</p>
