@@ -136,3 +136,32 @@ add_filter(
 		return '…';
 	}
 );
+
+/**
+ * Favicon (from the Drive: richmond/favicon_0.ico). A Site Icon chosen in
+ * Appearance → Customize → Site Identity takes over when set.
+ */
+add_action(
+	'wp_head',
+	function () {
+		if ( has_site_icon() ) {
+			return;
+		}
+		$img = get_template_directory_uri() . '/assets/img/';
+		printf( '<link rel="icon" href="%s" sizes="48x48">' . "\n", esc_url( $img . 'favicon.ico' ) );
+		printf( '<link rel="icon" href="%s" type="image/png" sizes="192x192">' . "\n", esc_url( $img . 'icon-192.png' ) );
+		printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( $img . 'apple-touch-icon.png' ) );
+	},
+	2
+);
+
+// Browsers also ask for /favicon.ico directly; WordPress would answer with its own "W" logo.
+add_action(
+	'do_faviconico',
+	function () {
+		if ( ! has_site_icon() ) {
+			wp_safe_redirect( get_template_directory_uri() . '/assets/img/favicon.ico', 301 );
+			exit;
+		}
+	}
+);
