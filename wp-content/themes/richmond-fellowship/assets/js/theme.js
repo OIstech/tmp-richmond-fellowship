@@ -106,3 +106,71 @@
 		});
 	});
 })();
+
+/* Header search: the icon opens a short search box; a second click searches (or closes when empty). */
+(function () {
+	'use strict';
+	var form = document.querySelector('[data-rf-search]');
+	if (!form) return;
+	var input = form.querySelector('[data-rf-search-input]');
+	var toggle = form.querySelector('[data-rf-search-toggle]');
+	var closed = ['w-0', 'opacity-0', 'pointer-events-none'];
+	// Phones: a full-width bar under the header. Larger screens: slides open next to the icon.
+	var opened = ['md:w-64', 'opacity-100', 'max-md:fixed', 'max-md:inset-x-4', 'max-md:top-[5.5rem]', 'max-md:w-auto', 'max-md:h-12'];
+	var isOpen = function () { return toggle.getAttribute('aria-expanded') === 'true'; };
+
+	var open = function () {
+		closed.forEach(function (c) { input.classList.remove(c); });
+		opened.forEach(function (c) { input.classList.add(c); });
+		input.tabIndex = 0;
+		toggle.setAttribute('aria-expanded', 'true');
+		toggle.setAttribute('aria-label', '送出搜尋');
+		input.focus();
+	};
+	var close = function () {
+		opened.forEach(function (c) { input.classList.remove(c); });
+		closed.forEach(function (c) { input.classList.add(c); });
+		input.tabIndex = -1;
+		toggle.setAttribute('aria-expanded', 'false');
+		toggle.setAttribute('aria-label', '搜尋');
+	};
+
+	toggle.addEventListener('click', function () {
+		if (!isOpen()) return open();
+		if (input.value.trim()) return form.submit();
+		close();
+	});
+	form.addEventListener('submit', function (e) {
+		if (!input.value.trim()) { e.preventDefault(); close(); }
+	});
+	input.addEventListener('keydown', function (e) {
+		if (e.key === 'Escape') { close(); toggle.focus(); }
+	});
+	document.addEventListener('click', function (e) {
+		if (isOpen() && !form.contains(e.target) && !input.value.trim()) close();
+	});
+})();
+
+/* Mobile menu: the ☰ button opens a panel under the header. */
+(function () {
+	'use strict';
+	var toggle = document.querySelector('[data-rf-menu-toggle]');
+	var menu = document.querySelector('[data-rf-menu]');
+	if (!toggle || !menu) return;
+	var icon = toggle.querySelector('.material-symbols-outlined');
+
+	var set = function (open) {
+		menu.classList.toggle('hidden', !open);
+		toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+		toggle.setAttribute('aria-label', open ? '關閉選單' : '開啟選單');
+		icon.textContent = open ? 'close' : 'menu';
+	};
+
+	toggle.addEventListener('click', function () { set(menu.classList.contains('hidden')); });
+	// Close after choosing a link (also for same-page links such as #wishes), on Esc, and when the screen gets wide.
+	menu.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+	document.addEventListener('keydown', function (e) {
+		if (e.key === 'Escape' && !menu.classList.contains('hidden')) { set(false); toggle.focus(); }
+	});
+	window.matchMedia('(min-width: 1024px)').addEventListener('change', function (e) { if (e.matches) set(false); });
+})();

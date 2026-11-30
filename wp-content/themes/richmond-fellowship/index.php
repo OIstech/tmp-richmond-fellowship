@@ -9,8 +9,9 @@ get_header();
 get_template_part( 'template-parts/background', 'simple' );
 
 if ( is_search() ) {
+	global $wp_query;
 	$rf_title = '搜尋：' . get_search_query();
-	$rf_intro = '';
+	$rf_intro = $wp_query->found_posts ? sprintf( '找到 %d 個故事', (int) $wp_query->found_posts ) : '';
 } elseif ( is_archive() ) {
 	$rf_title = single_term_title( '', false );
 	$rf_title = $rf_title ? $rf_title : wp_strip_all_tags( get_the_archive_title() );
@@ -41,7 +42,7 @@ if ( is_search() ) {
 						}
 						?>
 					<?php else : ?>
-						<p class="font-body-md text-body-md text-on-surface-variant text-center py-space-lg">這裡暫時未有故事，請稍後再來看看。</p>
+						<p class="font-body-md text-body-md text-on-surface-variant text-center py-space-lg"><?php echo is_search() ? '找不到相關的故事，請試試其他字詞。' : '這裡暫時未有故事，請稍後再來看看。'; ?></p>
 					<?php endif; ?>
 				</div>
 				<?php rf_pagination(); ?>
