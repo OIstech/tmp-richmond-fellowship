@@ -150,3 +150,27 @@
 		if (isOpen() && !form.contains(e.target) && !input.value.trim()) close();
 	});
 })();
+
+/* Mobile menu: the ☰ button opens a panel under the header. */
+(function () {
+	'use strict';
+	var toggle = document.querySelector('[data-rf-menu-toggle]');
+	var menu = document.querySelector('[data-rf-menu]');
+	if (!toggle || !menu) return;
+	var icon = toggle.querySelector('.material-symbols-outlined');
+
+	var set = function (open) {
+		menu.classList.toggle('hidden', !open);
+		toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+		toggle.setAttribute('aria-label', open ? '關閉選單' : '開啟選單');
+		icon.textContent = open ? 'close' : 'menu';
+	};
+
+	toggle.addEventListener('click', function () { set(menu.classList.contains('hidden')); });
+	// Close after choosing a link (also for same-page links such as #wishes), on Esc, and when the screen gets wide.
+	menu.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+	document.addEventListener('keydown', function (e) {
+		if (e.key === 'Escape' && !menu.classList.contains('hidden')) { set(false); toggle.focus(); }
+	});
+	window.matchMedia('(min-width: 1024px)').addEventListener('change', function (e) { if (e.matches) set(false); });
+})();

@@ -56,7 +56,27 @@
 					<?php echo rf_icon( 'volunteer_activism', 'text-[18px] text-on-primary' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<span class="sr-only sm:not-sr-only">支持復元同行</span>
 				</a>
+				<!-- Menu button: phones and tablets, where the main menu is hidden -->
+				<button type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="rf-mobile-menu"
+					class="lg:hidden w-10 h-10 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors"
+					data-rf-menu-toggle>
+					<?php echo rf_icon( 'menu', 'text-[24px]' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				</button>
 			</div>
 		</div>
+		<!-- Mobile menu panel -->
+		<nav id="rf-mobile-menu" class="hidden lg:hidden border-t border-outline-variant/50 bg-surface max-h-[calc(100vh-5rem)] overflow-y-auto" aria-label="主選單" data-rf-menu>
+			<div class="max-w-[1240px] mx-auto px-gutter py-space-sm flex flex-col">
+				<?php foreach ( rf_primary_nav() as $rf_item ) : ?>
+					<a class="flex items-center justify-between py-space-md border-b border-outline-variant/40 font-body-lg text-body-lg <?php echo $rf_item['current'] ? 'text-primary font-semibold' : 'text-on-surface'; ?>"<?php echo $rf_item['current'] ? ' aria-current="page"' : ''; ?> href="<?php echo esc_url( $rf_item['url'] ); ?>"<?php echo rf_new_tab( $rf_item['url'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+						<?php echo esc_html( $rf_item['title'] ); ?>
+						<?php echo rf_icon( 'chevron_right', 'text-[20px] text-on-surface-variant' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+					</a>
+				<?php endforeach; ?>
+				<a class="mt-space-md mb-space-sm inline-flex items-center justify-center gap-space-xs rounded-full bg-primary px-space-lg py-space-md font-label-lg text-label-lg text-on-primary hover:bg-primary-container transition-colors" href="<?php echo esc_url( rf_link( 'donate' ) ); ?>"<?php echo rf_new_tab( rf_link( 'donate' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+					<?php echo rf_icon( 'volunteer_activism', 'text-[18px]' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>支持復元同行
+				</a>
+			</div>
+		</nav>
 	</header>
 	<main id="main" class="relative w-full pt-20 bg-surface min-h-[calc(100vh-20rem)]">
