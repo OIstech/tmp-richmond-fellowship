@@ -52,11 +52,11 @@
 						<?php echo rf_icon( 'search', 'text-[22px]' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					</button>
 				</form>
-				<a class="inline-flex items-center gap-space-xs whitespace-nowrap rounded-full bg-primary px-space-sm sm:px-space-lg py-space-sm font-label-lg text-label-lg text-on-primary shadow-[0_4px_16px_rgba(36,33,31,0.16)] hover:bg-primary-container hover:text-on-primary transition-all" href="<?php echo esc_url( rf_link( 'donate' ) ); ?>"<?php echo rf_new_tab( rf_link( 'donate' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
+				<a class="hidden lg:inline-flex items-center gap-space-xs whitespace-nowrap rounded-full bg-primary px-space-lg py-space-sm font-label-lg text-label-lg text-on-primary shadow-[0_4px_16px_rgba(36,33,31,0.16)] hover:bg-primary-container hover:text-on-primary transition-all" href="<?php echo esc_url( rf_link( 'donate' ) ); ?>"<?php echo rf_new_tab( rf_link( 'donate' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 					<?php echo rf_icon( 'volunteer_activism', 'text-[18px] text-on-primary' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-					<span class="sr-only sm:not-sr-only">支持復元同行</span>
+					<span>支持復元同行</span>
 				</a>
-				<!-- Menu button: phones and tablets, where the main menu is hidden -->
+				<!-- Menu button: phones and tablets, where the main menu and donate button live in the menu panel -->
 				<button type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="rf-mobile-menu"
 					class="lg:hidden w-10 h-10 rounded-full flex items-center justify-center text-on-surface hover:bg-surface-container transition-colors"
 					data-rf-menu-toggle>
