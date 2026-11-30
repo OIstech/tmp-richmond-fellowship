@@ -122,6 +122,10 @@ add_action(
 		if ( ! is_admin() && $query->is_main_query() && ( $query->is_archive() || $query->is_search() ) ) {
 			$query->set( 'posts_per_page', 5 );
 		}
+		// Search looks in stories only (not pages such as the privacy policy).
+		if ( ! is_admin() && $query->is_main_query() && $query->is_search() ) {
+			$query->set( 'post_type', 'post' );
+		}
 	}
 );
 
