@@ -40,7 +40,7 @@
 				<?php endforeach; ?>
 			</nav>
 			<div class="flex items-center gap-space-md">
-				<a class="inline-flex items-center gap-space-xs rounded-full bg-primary px-space-lg py-space-sm font-label-lg text-label-lg text-on-primary shadow-[0_4px_16px_rgba(36,33,31,0.16)] hover:bg-primary-container hover:text-on-primary transition-all" href="<?php echo esc_url( rf_link( 'donate' ) ); ?>">
+				<a class="inline-flex items-center gap-space-xs rounded-full bg-primary px-space-lg py-space-sm font-label-lg text-label-lg text-on-primary shadow-[0_4px_16px_rgba(36,33,31,0.16)] hover:bg-primary-container hover:text-on-primary transition-all" href="<?php echo esc_url( rf_link( 'donate' ) ); ?>"<?php echo rf_new_tab( rf_link( 'donate' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
 					<?php echo rf_icon( 'volunteer_activism', 'text-[18px] text-on-primary' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					<span>支持復元同行</span>
 				</a>

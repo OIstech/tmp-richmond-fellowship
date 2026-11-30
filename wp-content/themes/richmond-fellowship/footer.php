@@ -71,7 +71,7 @@ $rf_legal = rf_menu_items( 'footer_legal' );
 					<h3 class="font-headline-sm text-headline-sm text-primary font-medium mb-space-xs">探索與共鳴</h3>
 					<nav class="flex flex-col gap-space-xs" aria-label="探索與共鳴">
 						<?php foreach ( $rf_explore as $rf_item ) : ?>
-							<a class="<?php echo esc_attr( $rf_link_class ); ?>" href="<?php echo esc_url( $rf_item['url'] ); ?>"><?php echo esc_html( $rf_item['title'] ); ?></a>
+							<a class="<?php echo esc_attr( $rf_link_class ); ?>" href="<?php echo esc_url( $rf_item['url'] ); ?>"<?php echo rf_new_tab( $rf_item['url'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( $rf_item['title'] ); ?></a>
 						<?php endforeach; ?>
 					</nav>
 				</div>
@@ -79,7 +79,7 @@ $rf_legal = rf_menu_items( 'footer_legal' );
 					<h3 class="font-headline-sm text-headline-sm text-primary font-medium mb-space-xs">關於與支持</h3>
 					<nav class="flex flex-col gap-space-xs" aria-label="關於與支持">
 						<?php foreach ( $rf_about as $rf_item ) : ?>
-							<a class="<?php echo esc_attr( $rf_link_class ); ?>" href="<?php echo esc_url( $rf_item['url'] ); ?>"><?php echo esc_html( $rf_item['title'] ); ?></a>
+							<a class="<?php echo esc_attr( $rf_link_class ); ?>" href="<?php echo esc_url( $rf_item['url'] ); ?>"<?php echo rf_new_tab( $rf_item['url'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( $rf_item['title'] ); ?></a>
 						<?php endforeach; ?>
 					</nav>
 				</div>
@@ -97,7 +97,7 @@ $rf_legal = rf_menu_items( 'footer_legal' );
 				<?php if ( $rf_legal ) : ?>
 					<div class="flex items-center gap-space-md">
 						<?php foreach ( $rf_legal as $rf_item ) : ?>
-							<a class="hover:text-on-surface transition-colors" href="<?php echo esc_url( $rf_item['url'] ); ?>"><?php echo esc_html( $rf_item['title'] ); ?></a>
+							<a class="hover:text-on-surface transition-colors" href="<?php echo esc_url( $rf_item['url'] ); ?>"<?php echo rf_new_tab( $rf_item['url'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php echo esc_html( $rf_item['title'] ); ?></a>
 						<?php endforeach; ?>
 					</div>
 				<?php endif; ?>
