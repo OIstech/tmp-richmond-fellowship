@@ -90,13 +90,8 @@ $rf_hero_cls = 'w-full h-full object-cover object-center transform scale-[1.01] 
 					'no_found_rows'  => true,
 				)
 			);
-			// Paper colour and tilt repeat every four notes, as in the template.
-			$rf_note_styles = array(
-				'bg-primary-fixed/60 -rotate-1',
-				'bg-secondary-fixed rotate-1',
-				'bg-tertiary-fixed/70 -rotate-1',
-				'bg-primary-fixed/40 rotate-2',
-			);
+			// Star colours from the client design (RFHK_Star_Memo); they repeat every five stars.
+			$rf_star_colors = array( '#ffe5d6', '#deeee4', '#dfedf8', '#fff0c8', '#f4e1eb' );
 			?>
 			<section class="w-full py-space-2xl scroll-mt-20" id="wishes">
 				<div class="max-w-[1240px] mx-auto px-gutter">
@@ -112,7 +107,7 @@ $rf_hero_cls = 'w-full h-full object-cover object-center transform scale-[1.01] 
 							</p>
 						</div>
 						<?php if ( $rf_wishes->have_posts() ) : ?>
-							<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-space-md" id="wishes-wall">
+							<ul class="rf-stars" id="wishes-wall">
 								<?php
 								$rf_index = 0;
 								while ( $rf_wishes->have_posts() ) :
@@ -120,17 +115,28 @@ $rf_hero_cls = 'w-full h-full object-cover object-center transform scale-[1.01] 
 									$rf_message = trim( wp_strip_all_tags( get_the_content() ) );
 									// Editors may or may not type the quote marks themselves.
 									$rf_message = '「' . trim( $rf_message, "「」 \t\n\r" ) . '」';
+									$rf_color   = $rf_star_colors[ $rf_index % count( $rf_star_colors ) ];
 									?>
-									<div class="relative <?php echo esc_attr( $rf_note_styles[ $rf_index++ % 4 ] ); ?> p-space-md rounded-xl transform shadow-sm transition-all hover:rotate-0 hover:shadow-md">
-										<div class="absolute -top-2 left-1/2 -translate-x-1/2 w-12 h-4 bg-white/80 shadow-sm rounded-sm"></div>
-										<p class="font-quote-callout text-[15px] leading-relaxed text-on-surface mt-2"><?php echo esc_html( $rf_message ); ?></p>
-										<div class="mt-space-sm pt-2 flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
-											<span><?php the_title(); ?></span>
-										</div>
-									</div>
-								<?php endwhile; ?>
-								<?php wp_reset_postdata(); ?>
-							</div>
+									<li>
+										<button type="button" class="rf-star" data-rf-wish
+											style="--c: <?php echo esc_attr( $rf_color ); ?>; --delay: -<?php echo (int) $rf_index; ?>s"
+											data-message="<?php echo esc_attr( $rf_message ); ?>" data-name="<?php echo esc_attr( get_the_title() ); ?>"
+											aria-label="<?php echo esc_attr( '閱讀寄語：' . $rf_message ); ?>">
+											<span class="rf-star__shape"><span class="rf-star__text"><?php echo esc_html( $rf_message ); ?></span></span>
+										</button>
+									</li>
+									<?php
+									++$rf_index;
+								endwhile;
+								wp_reset_postdata();
+								?>
+							</ul>
+							<p class="text-center font-body-sm text-body-sm text-on-surface-variant mt-space-md">✧ 點擊星星，翻轉放大閱讀完整寄語</p>
+							<dialog id="wish-dialog" class="rf-wish-card" aria-label="同路人寄語">
+								<button type="button" class="rf-wish-card__close" aria-label="關閉" data-rf-wish-close>&times;</button>
+								<p class="rf-wish-card__message" data-rf-wish-message></p>
+								<p class="rf-wish-card__name" data-rf-wish-name></p>
+							</dialog>
 						<?php endif; ?>
 					</div>
 				</div>
