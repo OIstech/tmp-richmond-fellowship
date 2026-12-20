@@ -1,6 +1,27 @@
-/* Richmond Fellowship theme: share-a-note dialog and audio story cards. */
+/* Richmond Fellowship theme: wish-wall stars, share-a-note dialog and audio story cards. */
 (function () {
 	'use strict';
+
+	/* ---- 同路人寄語牆: click a star to read the full note on a flipped card ---- */
+	var wishDialog = document.getElementById('wish-dialog');
+	if (wishDialog) {
+		var wishMessage = wishDialog.querySelector('[data-rf-wish-message]');
+		var wishName = wishDialog.querySelector('[data-rf-wish-name]');
+		document.querySelectorAll('[data-rf-wish]').forEach(function (star) {
+			star.addEventListener('click', function () {
+				wishMessage.textContent = star.dataset.message || '';
+				wishName.textContent = star.dataset.name ? '— ' + star.dataset.name : '';
+				wishDialog.style.setProperty('--c', star.style.getPropertyValue('--c'));
+				wishDialog.showModal(); // returns focus to the star when it closes
+			});
+		});
+		wishDialog.querySelector('[data-rf-wish-close]').addEventListener('click', function () { wishDialog.close(); });
+		// Close when clicking the backdrop (outside the card), not the card itself.
+		wishDialog.addEventListener('click', function (e) {
+			var r = wishDialog.getBoundingClientRect();
+			if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) wishDialog.close();
+		});
+	}
 
 	/* ---- 分享故事 dialog ---- */
 	var dialog = document.getElementById('story-dialog');

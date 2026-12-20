@@ -62,10 +62,6 @@ $rf_legal = rf_menu_items( 'footer_legal' );
 					</div>
 					<?php endif; ?>
 					<p class="font-body-md text-body-md text-on-surface-variant max-w-md">自 1984 年起推動香港社區精神健康發展，相信每個人都擁有復元能力與尊嚴。以「同行、希望、接納」為本，傾聽每一位復元人士與照顧者的生命故事。</p>
-					<div class="flex items-center gap-space-sm pt-space-xs text-on-surface-variant">
-						<?php echo rf_icon( 'favorite', 'text-[20px] text-primary' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-						<span class="font-body-sm text-body-sm">精神健康綜合社區服務 · 照顧者喘息平台</span>
-					</div>
 				</div>
 				<div class="lg:col-span-3 flex flex-col gap-space-sm">
 					<h3 class="font-headline-sm text-headline-sm text-primary font-medium mb-space-xs">探索與共鳴</h3>
@@ -86,7 +82,6 @@ $rf_legal = rf_menu_items( 'footer_legal' );
 				<div class="lg:col-span-2 flex flex-col gap-space-sm">
 					<h3 class="font-headline-sm text-headline-sm text-primary font-medium mb-space-xs">無障礙與支援</h3>
 					<div class="flex flex-col gap-space-xs font-body-sm text-body-sm text-on-surface-variant">
-						<span class="flex items-center gap-space-xs"><?php echo rf_icon( 'phone_in_talk', 'text-[18px] text-primary' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>利民精神健康熱線</span>
 						<span class="flex items-center gap-space-xs"><?php echo rf_icon( 'accessibility_new', 'text-[18px] text-primary' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>無障礙網頁設計</span>
 						<span class="flex items-center gap-space-xs"><?php echo rf_icon( 'hearing', 'text-[18px] text-primary' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>支援讀屏輔助</span>
 					</div>
