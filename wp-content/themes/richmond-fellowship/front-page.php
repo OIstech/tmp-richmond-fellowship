@@ -153,16 +153,21 @@ $rf_hero_cls = 'w-full h-full object-cover object-center transform scale-[1.01] 
 						<p class="font-body-md text-body-md text-on-surface-variant max-w-xl mb-space-lg">
 							利民會致力於讓精神復元人士擁有平等尊嚴的社區生活。您的每一筆捐助，都將直接支持照顧者喘息計劃及日間訓練小組。
 						</p>
-						<div class="grid grid-cols-2 gap-space-md pt-space-xs border-t-0">
+						<div class="grid grid-cols-3 gap-space-md pt-space-xs border-t-0">
 							<div class="bg-surface-container-low rounded-xl p-3.5">
 								<span
-									class="font-display-lg text-[28px] md:text-[32px] leading-none font-semibold text-secondary">12,000+</span>
-								<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">每年受惠復元及照顧者人次</p>
+									class="font-display-lg text-[28px] md:text-[32px] leading-none font-semibold text-secondary">28,000+</span>
+								<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">每年受惠精神復元人士及照顧者人次</p>
 							</div>
 							<div class="bg-surface-container-low rounded-xl p-3.5">
 								<span
-									class="font-display-lg text-[28px] md:text-[32px] leading-none font-semibold text-secondary">100%</span>
-								<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">全心傾聽、接納與尊重</p>
+									class="font-display-lg text-[28px] md:text-[32px] leading-none font-semibold text-secondary">500+</span>
+								<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">每年社區精神健康教育活動</p>
+							</div>
+							<div class="bg-surface-container-low rounded-xl p-3.5">
+								<span
+									class="font-display-lg text-[28px] md:text-[32px] leading-none font-semibold text-secondary">2,700+</span>
+								<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">每年提供家屬支援</p>
 							</div>
 						</div>
 					</div>
