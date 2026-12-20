@@ -226,7 +226,6 @@ $rf_hero_cls = 'w-full h-full object-cover object-center transform scale-[1.01] 
 						</div>
 						<div class="mt-space-md pt-space-md border-t border-outline-variant/50 font-label-sm text-label-sm text-on-surface-variant text-center space-y-0.5">
 							<p>港幣 $100 以上捐款憑收據可申請香港稅務寬免</p>
-							<p>捐款熱線：(852) 2529 1261</p>
 						</div>
 					</div>
 				</div>

@@ -33,9 +33,9 @@
 			<nav class="hidden lg:flex items-center gap-space-lg" aria-label="主選單">
 				<?php foreach ( rf_primary_nav() as $rf_item ) : ?>
 					<?php if ( $rf_item['current'] ) : ?>
-						<a class="font-label-lg text-label-lg text-primary font-semibold transition-colors" aria-current="page" href="<?php echo esc_url( $rf_item['url'] ); ?>"><?php echo esc_html( $rf_item['title'] ); ?></a>
+						<a class="font-label-lg text-[17px] leading-6 text-primary font-semibold transition-colors" aria-current="page" href="<?php echo esc_url( $rf_item['url'] ); ?>"><?php echo esc_html( $rf_item['title'] ); ?></a>
 					<?php else : ?>
-						<a class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors" href="<?php echo esc_url( $rf_item['url'] ); ?>"><?php echo esc_html( $rf_item['title'] ); ?></a>
+						<a class="font-label-lg text-[17px] leading-6 text-on-surface-variant hover:text-on-surface transition-colors" href="<?php echo esc_url( $rf_item['url'] ); ?>"><?php echo esc_html( $rf_item['title'] ); ?></a>
 					<?php endif; ?>
 				<?php endforeach; ?>
 			</nav>

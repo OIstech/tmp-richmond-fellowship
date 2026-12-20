@@ -55,3 +55,7 @@
 	.rf-content audio, .rf-content video, .rf-content iframe { @apply w-full max-w-full; }
 	.rf-content hr { @apply my-space-xl border-outline-variant/60; }
 }
+
+/* Section titles: brand magenta (owner, 2026-12-20). Attribute selectors so @apply text-primary does not pick this rule up. */
+:is(h1, h2, h3, h4, h5, h6)[class~="text-primary"],
+.group:hover :is(h1, h2, h3, h4, h5, h6)[class~="group-hover:text-primary"] { color: #c8016b; }
